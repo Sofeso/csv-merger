@@ -3,7 +3,8 @@ import glob
 import pandas as pd
 
 
-def merge_csv_files(input_folder, output_file):
+def merge_csv_files(input_folder, output_file, delimiter=","):
+
     """
     Merges all CSV files in a folder into a single output CSV file.
 
@@ -26,14 +27,14 @@ def merge_csv_files(input_folder, output_file):
     # Read and merge all files
     dataframes = []
     for file in csv_files:
-        df = pd.read_csv(file)
+        df = pd.read_csv(file, sep=delimiter)
         df["source_file"] = os.path.basename(file)  # track which file each row came from
         dataframes.append(df)
 
     merged_df = pd.concat(dataframes, ignore_index=True)
 
     # Save to output
-    merged_df.to_csv(output_file, index=False)
+    merged_df.to_csv(output_file, index=False, sep=delimiter)
     print(f"\n✅ Merged file saved to: {output_file}")
     print(f"   Total rows: {len(merged_df)}")
 
